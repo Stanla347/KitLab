@@ -64,7 +64,7 @@
                     </a>
                 </div>
                 <div class="col-xs-6 text-right">
-                    <form action="/checkout" method="POST" onsubmit="return confirm('Lanjutkan checkout peminjaman semua kit di keranjang?');">
+                    <form action="/checkout" method="POST" class="js-confirm-checkout">
                         @csrf
                         <button type="submit" class="primary-btn">
                             <i class="fa fa-check-circle"></i> Checkout Peminjaman Sekarang

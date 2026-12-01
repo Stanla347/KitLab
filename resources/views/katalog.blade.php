@@ -27,14 +27,14 @@
     </div>
 </div>
 
-<div class="row">
+<div class="row catalog-grid">
     @forelse ($daftarAlat as $item)
-        <div class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
-            <div class="product" style="margin-top: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                   <div class="product-img" style="background: #1E1F29; height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative;">
+        <div class="col-md-4 col-sm-6 catalog-item">
+            <div class="product">
+                <div class="product-content">
+                   <div class="product-img">
     @if ($item->gambar)
-        <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_alat }}" style="width: 100%; height: 100%; object-fit: cover;">
+        <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_alat }}">
     @else
         <i class="fa fa-microchip" style="font-size: 64px; color: #D10024;"></i>
     @endif
@@ -48,7 +48,7 @@
     </div>
 </div>
 
-                    <div class="product-body" style="text-align: left; min-height: 150px;">
+                    <div class="product-body">
                         <p class="product-category">Kit Praktikum Lab</p>
                         <h3 class="product-name"><a href="#">{{ $item->nama_alat }}</a></h3>
                         <h4 class="product-price">Rp {{ number_format($item->harga_sewa, 0, ',', '.') }} <small style="font-weight: 400; color: #8D99AE;">/ hari</small></h4>
@@ -58,7 +58,7 @@
                     </div>
                 </div>
 
-                <div style="padding: 15px; border-top: 1px solid #E4E7ED; background: #FBFBFC;">
+                <div class="product-actions">
                     @auth
                         @if (Auth::user()->role === 'mahasiswa')
                             @if ($item->stok_tersedia > 0)
@@ -98,4 +98,10 @@
         </div>
     @endforelse
 </div>
+
+@if ($daftarAlat->hasPages())
+    <div class="catalog-pagination">
+        {{ $daftarAlat->links('pagination::bootstrap-3') }}
+    </div>
+@endif
 @endsection

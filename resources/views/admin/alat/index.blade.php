@@ -72,7 +72,7 @@
                 <tbody>
                     @forelse ($daftarAlat as $index => $item)
                         <tr>
-                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $daftarAlat->firstItem() + $index }}</td>
                             <td style="width: 75px; text-align: center;">
                                 @if ($item->gambar)
                                     <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_alat }}" style="width: 55px; height: 55px; object-fit: cover; border-radius: 4px;">
@@ -113,6 +113,9 @@
                 </tbody>
             </table>
         </div>
+        @if ($daftarAlat->hasPages())
+            {{ $daftarAlat->links('pagination::bootstrap-3') }}
+        @endif
     </div>
 </div>
 @endsection
