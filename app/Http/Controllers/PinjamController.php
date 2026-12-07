@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class PinjamController extends Controller
 {
-    // 1. Menampilkan halaman Katalog Kit Praktikum + Fitur Pencarian (?cari=)
+    // 1. Menampilkan halaman Katalog 
     public function katalog(Request $request): View
     {
         $kataKunci = $request->input('cari');
