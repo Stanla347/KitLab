@@ -1,20 +1,13 @@
 <?php
+
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AlatController;
 use App\Http\Controllers\PinjamController;
 
 // Beranda langsung menampilkan Katalog Kit
 Route::get('/', [PinjamController::class, 'katalog']);
 Route::get('/katalog', [PinjamController::class, 'katalog']);
-
-// Jalur Autentikasi (Publik / Tamu)
-Route::get('/login', [AuthController::class, 'formLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'prosesLogin']);
-Route::get('/register', [AuthController::class, 'formRegister']);
-Route::post('/register', [AuthController::class, 'prosesRegister']);
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
 // Jalur Keranjang (Session), Checkout, Riwayat & Profil Pengguna (Wajib Login)
 Route::middleware('auth')->group(function () {
@@ -42,3 +35,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/pinjam', [PinjamController::class, 'dataAdmin']);
     Route::put('/pinjam/{id}/kembalikan', [PinjamController::class, 'kembalikan']);
 });
+
+require __DIR__.'/auth.php';
