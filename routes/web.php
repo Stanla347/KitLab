@@ -23,7 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil', [ProfilController::class, 'perbarui']);
 });
 
-// Jalur Khusus sisi Admin (Wajib Login + Role Admin)
+// Rute  Khusus buat  sisi Admin (Wajib Login + Role Admin)
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/alat', [AlatController::class, 'index']);
     Route::post('/alat', [AlatController::class, 'simpan']);

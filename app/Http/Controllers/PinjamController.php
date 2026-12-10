@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class PinjamController extends Controller
 {
-    // 1. Menampilkan halaman Katalog 
+    // 1. Tampilan halaman katalog
     public function katalog(Request $request): View
     {
         $kataKunci = $request->input('cari');
@@ -27,7 +27,7 @@ class PinjamController extends Controller
         return view('katalog', compact('daftarAlat', 'kataKunci'));
     }
 
-    // 2. Memproses peminjaman mandiri dengan transaksi atomik (Anti-Minus)
+    // 2. Proses peminjaman agar tidak minus
     public function prosesPinjam(Request $request, $alat_id)
     {
         $request->validate([
@@ -43,7 +43,7 @@ class PinjamController extends Controller
                 $jumlahPinjam = (int) $request->input('jumlah');
                 $durasiHari = (int) $request->input('durasi_hari');
 
-                // Validasi ketat: tolak jika jumlah pinjam melebihi stok tersedia
+                // Validasi agar tolak jika jumlah pinjam melebihi stok tersedia
                 if ($alat->stok_tersedia < $jumlahPinjam) {
                     throw new \Exception('Stok kit tidak mencukupi! Sisa stok saat ini: '.$alat->stok_tersedia.' unit.');
                 }
@@ -75,7 +75,7 @@ class PinjamController extends Controller
         }
     }
 
-    // 3. POV Mahasiswa: Menampilkan riwayat peminjaman milik akun yang sedang login
+    // 3. POV Mahasiswa dalam menampilkan riwayat peminjaman milik akun yang sedang login
     public function riwayatSaya()
     {
         $daftarPinjam = Pinjam::with('alat')
@@ -86,7 +86,7 @@ class PinjamController extends Controller
         return view('riwayat', compact('daftarPinjam'));
     }
 
-    // 4. POV Admin: Menampilkan seluruh data peminjaman dari semua mahasiswa
+    // 4. POV Admin untuk menampilkan seluruh data peminjaman dari semua mahasiswa
     public function dataAdmin(Request $request): View
     {
         $request->validate([
@@ -158,7 +158,7 @@ class PinjamController extends Controller
         ]);
     }
 
-    // 5. POV Admin: Memverifikasi pengembalian kit & mengembalikan stok alat
+    // 5. POV Admin untuk emverifikasi pengembalian kit & mengembalikan stok alat
     public function kembalikan($id)
     {
         try {
@@ -189,7 +189,7 @@ class PinjamController extends Controller
         }
     }
 
-    // 6. SESSION CART: Menambahkan kit ke keranjang sementara di Session
+    // 6. Menambahkan kit ke keranjang sementara di Session
     public function tambahKeranjang(Request $request, $alat_id)
     {
         $request->validate([
@@ -201,7 +201,7 @@ class PinjamController extends Controller
         $jumlahBaru = (int) $request->input('jumlah');
         $durasiHari = (int) $request->input('durasi_hari');
 
-        // Ambil keranjang yang sudah ada di session (jika belum ada, buat array kosong)
+        // Ambil keranjang yang sudah ada di session (jika blm ada, buat array kosong)
         $keranjang = session()->get('keranjang', []);
 
         // Hitung total unit jika kit ini sudah pernah masuk keranjang sebelumnya
@@ -226,7 +226,7 @@ class PinjamController extends Controller
         return redirect('/keranjang')->with('sukses', $alat->nama_alat.' berhasil ditambahkan ke keranjang!');
     }
 
-    // 7. SESSION CART: Menampilkan halaman daftar keranjang peminjaman
+    // 7. Menampilkan halaman daftar keranjang peminjaman (Session cart)
     public function lihatKeranjang()
     {
         $keranjang = session()->get('keranjang', []);
@@ -234,7 +234,7 @@ class PinjamController extends Controller
         return view('keranjang', compact('keranjang'));
     }
 
-    // 8. SESSION CART: Menghapus 1 item dari keranjang Session
+    // 8. Menghapus 1 item dari keranjang Session cartnya
     public function hapusKeranjang($alat_id)
     {
         $keranjang = session()->get('keranjang', []);

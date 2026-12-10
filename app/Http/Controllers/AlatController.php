@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class AlatController extends Controller
 {
-    // 1. READ + SEARCH: Menampilkan daftar kit & menyaring pencarian
+    // 1. READ + SEARCH
     public function index(Request $request): View
     {
         $kataKunci = $request->input('cari');
@@ -25,7 +25,7 @@ class AlatController extends Controller
         return view('admin.alat.index', compact('daftarAlat', 'kataKunci'));
     }
 
-    // 2. CREATE: Menyimpan data kit baru + upload gambar
+    // 2. CREATE + UPLOAD GAMBAR
     public function simpan(Request $request)
     {
         $request->validate([
@@ -52,7 +52,7 @@ class AlatController extends Controller
         return redirect('/admin/alat')->with('sukses', 'Kit praktikum baru berhasil ditambahkan!');
     }
 
-    // 3. EDIT: Menampilkan form edit 1 kit
+    // 3. EDIT
     public function edit($id)
     {
         $alat = Alat::findOrFail($id);
@@ -60,7 +60,7 @@ class AlatController extends Controller
         return view('admin.alat.edit', compact('alat'));
     }
 
-    // 4. UPDATE: Memperbarui data kit + ganti gambar jika ada file baru
+    // 4. UPDATE
     public function perbarui(Request $request, $id)
     {
         $request->validate([
@@ -92,7 +92,7 @@ class AlatController extends Controller
         return redirect('/admin/alat')->with('sukses', 'Data kit praktikum berhasil diperbarui!');
     }
 
-    // 5. DELETE: Menghapus data kit beserta file gambarnya
+    // 5. DELETE
     public function hapus($id)
     {
         $alat = Alat::findOrFail($id);
