@@ -102,7 +102,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-sm-5 footer-column">
-                        <a href="/katalog" class="footer-logo">Kit<span>Lab</span>.</a>
+                        <a href="/katalog" class="footer-logo">Kit<span>Lab.</span></a>
                         <p class="footer-description">Sistem peminjaman dan sewa kit praktikum mandiri untuk mendukung kegiatan laboratorium.</p>
                     </div>
                     <div class="col-xs-6 col-sm-3 footer-column">
